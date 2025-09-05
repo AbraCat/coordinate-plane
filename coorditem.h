@@ -3,22 +3,27 @@
 
 #include <QGraphicsObject>
 
-struct IntPoint
+struct IntVector
 {
     int x, y;
 };
 
-struct Point
-{
-    double x, y;
-    Point operator+(Point p2);
-    Point operator-(Point p2);
-};
-
 struct Vector
 {
-    Point p1, p2;
+    double x, y;
+    Vector operator+(Vector p2);
+    Vector operator-(Vector p2);
+    Vector operator*(double a);
 };
+
+struct FixedVector
+{
+    Vector p1, p2;
+};
+
+Vector fixedToFree(FixedVector v);
+FixedVector freeToFixed(Vector v, Vector start);
+FixedVector rotateV(FixedVector v, double angle);
 
 class PlaneItem : public QGraphicsObject
 {
@@ -27,25 +32,31 @@ public:
     QRectF boundingRect() const override;
     void paint(QPainter *painter, const QStyleOptionGraphicsItem *option, QWidget *widget = nullptr) override;
 
-    void setPosition(IntPoint lftUp, IntPoint rgtDown);
-    void setCentre(IntPoint centre);
+    void setPosition(IntVector lftUp, IntVector rgtDown);
+    void setCentre(IntVector centre);
     void setScale(int pixPerUnit);
 
-    bool inRect(IntPoint point);
-    IntPoint planeToObjectCoord(Point coord);
-    Point objectToPlaneCoord(IntPoint coord);
+    IntVector planeToObjectCoord(Vector coord);
+    Vector objectToPlaneCoord(IntVector coord);
 
-    void addPoint(Point point);
-    void drawPoint(Point point);
+    bool inRect(IntVector point);
+    void addPoint(Vector point);
+
+    void paintVector(FixedVector v, QPainter *painter);
+    void paintLine(FixedVector v, QPainter *painter);
+
+public:
+    void drawPoint(Vector point);
     void drawGraph(double (*function)(double));
 
-    std::vector<Vector>::iterator drawVector(Point p1, Point p2);
-    void rotateVector(std::vector<Vector>::iterator vector, int degrees);
+    std::vector<FixedVector>::iterator drawVector(Vector p1, Vector p2);
+    void rotateVector(std::vector<FixedVector>::iterator vector, int degrees);
+
 private:
-    IntPoint lftUp, rgtDown, centre;
+    IntVector lftUp, rgtDown, centre;
     int scale, width, height;
-    std::vector<Point> points;
-    std::vector<Vector> vectors;
+    std::vector<Vector> points;
+    std::vector<FixedVector> vectors;
 };
 
 #endif // COORDITEM_H

@@ -3,6 +3,8 @@
 #include <QApplication>
 #include <QTimer>
 
+const int fps = 60;
+
 int main(int argc, char *argv[])
 {
     QApplication a(argc, argv);
@@ -13,11 +15,11 @@ int main(int argc, char *argv[])
 
     plane1->drawPoint({3, 3});
     plane1->drawGraph(std::sin);
-    std::vector<Vector>::iterator v1 = plane1->drawVector({0, 0}, {20, 10});
+    std::vector<FixedVector>::iterator v1 = plane1->drawVector({5, -5}, {20, 10});
 
     QTimer timer;
-    QObject::connect(&timer, &QTimer::timeout, plane1, [plane1, v1]{plane1->rotateVector(v1, 5); });
-    timer.start(1000);
+    QObject::connect(&timer, &QTimer::timeout, plane1, [plane1, v1]{plane1->rotateVector(v1, 1); });
+    timer.start(1000.0 / fps);
 
     PlaneItem* plane2 = w.addPlane({50, 200}, {250, 0});
 

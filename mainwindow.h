@@ -27,7 +27,7 @@ class MainWindow : public QMainWindow
 public:
     MainWindow(QWidget *parent = nullptr);
     ~MainWindow();
-    PlaneItem* addPlane(IntPoint lftUp, IntPoint rgtDown);
+    PlaneItem* addPlane(IntVector lftUp, IntVector rgtDown);
 
 private:
     Ui::MainWindow *ui;

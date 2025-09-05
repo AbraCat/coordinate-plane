@@ -21,7 +21,7 @@ MainWindow::~MainWindow()
     delete scene;
 }
 
-PlaneItem* MainWindow::addPlane(IntPoint lftUp, IntPoint rgtDown)
+PlaneItem* MainWindow::addPlane(IntVector lftUp, IntVector rgtDown)
 {
     PlaneItem* plane = new PlaneItem();
     plane->setPosition(lftUp, rgtDown);
